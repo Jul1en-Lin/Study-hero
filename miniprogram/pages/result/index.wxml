@@ -1,0 +1,23 @@
+<view class="container">
+  <view class="result-card">
+    <view class="score-section">
+      <text class="score-label">本次得分</text>
+      <text class="score-value">{{result.score || 0}}</text>
+    </view>
+    <view class="stats-section">
+      <view class="stat">
+        <text class="stat-value">{{result.correctCount || 0}}</text>
+        <text class="stat-label">答对题数</text>
+      </view>
+      <view class="stat">
+        <text class="stat-value">{{totalQuestions}}</text>
+        <text class="stat-label">总题数</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="actions">
+    <button class="action-btn primary" bindtap="playAgain">再来一组</button>
+    <button class="action-btn secondary" bindtap="goHome">返回首页</button>
+  </view>
+</view>

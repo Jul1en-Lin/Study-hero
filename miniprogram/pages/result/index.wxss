@@ -1,0 +1,89 @@
+/* pages/result/index.wxss */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx;
+  background-color: #f7f8fa;
+  min-height: 100vh;
+}
+
+.result-card {
+  width: 100%;
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  margin-top: 50rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.score-section {
+  margin-bottom: 50rpx;
+}
+
+.score-label {
+  font-size: 32rpx;
+  color: #888;
+}
+
+.score-value {
+  display: block;
+  font-size: 100rpx;
+  font-weight: bold;
+  color: #007aff;
+  margin-top: 10rpx;
+}
+
+.stats-section {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #eee;
+  padding-top: 40rpx;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.stat-label {
+  font-size: 28rpx;
+  color: #888;
+  margin-top: 10rpx;
+}
+
+.actions {
+  margin-top: 80rpx;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.action-btn {
+  width: 80%;
+  max-width: 400px;
+  height: 90rpx;
+  line-height: 90rpx;
+  border-radius: 45rpx;
+  font-size: 32rpx;
+  margin-bottom: 30rpx;
+}
+
+.action-btn.primary {
+  background-color: #007aff;
+  color: white;
+}
+
+.action-btn.secondary {
+  background-color: #fff;
+  color: #333;
+  border: 1px solid #ddd;
+}

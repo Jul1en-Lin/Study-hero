@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="form-group">
+    <text class="form-label">学习主题</text>
+    <input class="form-input" placeholder="例如：Python 编程" bindinput="onTopicInput" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">选择难度</text>
+    <radio-group class="radio-group" bindchange="onDifficultyChange">
+      <label class="radio" wx:for="{{difficulties}}" wx:key="{{item.value}}">
+        <radio value="{{item.value}}" checked="{{item.checked}}"/>{{item.name}}
+      </label>
+    </radio-group>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">题目数量</text>
+    <radio-group class="radio-group" bindchange="onCountChange">
+      <label class="radio" wx:for="{{counts}}" wx:key="{{item.value}}">
+        <radio value="{{item.value}}" checked="{{item.checked}}"/>{{item.name}}
+      </label>
+    </radio-group>
+  </view>
+
+  <button class="generate-btn" type="primary" bindtap="generateQuestions" loading="{{isLoading}}">开始生成题目</button>
+</view>

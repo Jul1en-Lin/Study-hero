@@ -1,0 +1,15 @@
+<view class="container">
+  <view class="hero-section">
+    <image class="logo" src="https://picsum.photos/200/200?random=1" />
+    <text class="title">学习英雄</text>
+    <text class="subtitle">AI 问答引导式学习</text>
+  </view>
+
+  <view class="action-section">
+    <button class="start-btn" type="primary" bindtap="startLearning">开始学习</button>
+  </view>
+
+  <view class="footer">
+    <text>Powered by Gemini</text>
+  </view>
+</view>
