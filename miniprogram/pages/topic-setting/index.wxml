@@ -8,7 +8,7 @@
     <text class="form-label">选择难度</text>
     <radio-group class="radio-group" bindchange="onDifficultyChange">
       <label class="radio" wx:for="{{difficulties}}" wx:key="{{item.value}}">
-        <radio value="{{item.value}}" checked="{{item.checked}}"/>{{item.name}}
+        <radio value="{{item.value}}" checked="{{item.value === difficulty}}"/>{{item.name}}
       </label>
     </radio-group>
   </view>

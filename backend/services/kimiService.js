@@ -54,18 +54,18 @@ const generateSingleBatch = async (topic, difficulty, countInBatch, apiKey) => {
     console.log(`Generating batch of ${countInBatch} questions (Attempt ${attempt}/${MAX_RETRIES})...`);
     try {
       const response = await axios.post('https://api.moonshot.cn/v1/chat/completions', {
-        model: 'kimi-k2-0711-preview',
+        model: 'moonshot-v1-8k',
         messages: [
           { role: 'system', content: 'You are an assistant that strictly generates JSON arrays for educational purposes.' },
           { role: 'user', content: prompt }
         ],
-        temperature: 0.6,
+        temperature: 1.0,
       }, {
         headers: {
           'Authorization': `Bearer ${apiKey}`,
           'Content-Type': 'application/json'
         },
-        timeout: 30000
+        timeout: 60000
       });
 
       let content = response.data.choices[0].message.content.trim();

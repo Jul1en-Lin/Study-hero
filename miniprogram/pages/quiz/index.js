@@ -103,15 +103,24 @@ Page({
   submitQuiz() {
     wx.showLoading({ title: '正在提交...' });
     
-    // 在实际应用中，你可能需要从登录状态中获取userId
-    const userId = app.globalData.userInfo ? app.globalData.userInfo._id : 'testUser';
+    const userInfo = app.globalData.userInfo;
+    if (!userInfo || !userInfo._id) {
+      wx.showToast({ title: '用户数据加载失败', icon: 'none' });
+      return;
+    }
+    const userId = userInfo._id;
+
+    const currentQuestion = this.data.currentQuestion;
+    if (!currentQuestion || !currentQuestion.topicId) {
+      wx.showToast({ title: '题目数据异常', icon: 'none' });
+      return;
+    }
 
     wx.request({
       url: `${app.globalData.apiBase}/study/submit`,
       method: 'POST',
       data: {
-        // topicId 需要从题目信息中获取，这里假设所有题目都来自同一个topic
-        topicId: this.data.questions[0].topicId || 'testTopic',
+        topicId: currentQuestion.topicId,
         answers: this.data.userAnswers,
         userId: userId,
         startTime: new Date(), // 应该在答题开始时记录
