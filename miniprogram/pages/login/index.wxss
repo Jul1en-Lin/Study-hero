@@ -1,0 +1,55 @@
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f7ad00, #f6a000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  width: 100%;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: 52rpx;
+  font-weight: 700;
+  color: #222;
+  display: block;
+  text-align: center;
+}
+
+.subtitle {
+  margin-top: 16rpx;
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+  text-align: center;
+}
+
+.tips {
+  margin-top: 36rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  color: #444;
+  font-size: 28rpx;
+}
+
+.login-btn {
+  margin-top: 44rpx;
+  background: #f6a000;
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 700;
+  border-radius: 14rpx;
+}
+
+.login-btn::after {
+  border: none;
+}
