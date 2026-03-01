@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="top-area">
+    <text class="top-title">学习英雄</text>
+  </view>
+
+  <view class="content">
+    <view class="hero-card">
+      <text class="hero-title">学习英雄</text>
+      <text class="hero-subtitle">AI 问答引导式学习</text>
+      <image
+        class="hero-image"
+        mode="aspectFit"
+        src="https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&w=900&q=80"
+      />
+    </view>
+
+    <view class="user-card">
+      <view class="avatar">🐶</view>
+      <view class="user-info">
+        <text class="user-name">{{userName}}</text>
+        <text class="user-tip">继续你的学习之旅吧！</text>
+      </view>
+    </view>
+
+    <button class="start-btn" bindtap="startLearning">开始新的学习</button>
+  </view>
+
+  <view class="tabbar">
+    <view class="tab active" bindtap="goHome">
+      <text class="tab-icon">⌂</text>
+      <text class="tab-text">首页</text>
+    </view>
+    <view class="tab" bindtap="goStudyCenter">
+      <text class="tab-icon">▣</text>
+      <text class="tab-text">学习中心</text>
+    </view>
+    <view class="tab" bindtap="goProfile">
+      <text class="tab-icon">◉</text>
+      <text class="tab-text">个人中心</text>
+    </view>
+  </view>
+</view>
