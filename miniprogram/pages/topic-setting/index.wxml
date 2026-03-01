@@ -1,26 +1,48 @@
-<view class="container">
-  <view class="form-group">
-    <text class="form-label">学习主题</text>
-    <input class="form-input" placeholder="例如：Python 编程" bindinput="onTopicInput" />
+<view class="page">
+  <view class="container">
+    <view class="title-wrap">
+      <text class="page-title">学习中心</text>
+      <text class="page-subtitle">输入主题，立即开始AI问答训练</text>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">学习主题</text>
+      <input class="form-input" placeholder="例如：Python 编程" bindinput="onTopicInput" />
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">选择难度</text>
+      <radio-group class="radio-group" bindchange="onDifficultyChange">
+        <label class="radio" wx:for="{{difficulties}}" wx:key="{{item.value}}">
+          <radio value="{{item.value}}" checked="{{item.value === difficulty}}" />{{item.name}}
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="form-group">
+      <text class="form-label">题目数量</text>
+      <radio-group class="radio-group" bindchange="onCountChange">
+        <label class="radio" wx:for="{{counts}}" wx:key="{{item.value}}">
+          <radio value="{{item.value}}" checked="{{item.value === count}}" />{{item.name}}
+        </label>
+      </radio-group>
+    </view>
+
+    <button class="generate-btn" type="primary" bindtap="generateQuestions" loading="{{isLoading}}">开始生成题目</button>
   </view>
 
-  <view class="form-group">
-    <text class="form-label">选择难度</text>
-    <radio-group class="radio-group" bindchange="onDifficultyChange">
-      <label class="radio" wx:for="{{difficulties}}" wx:key="{{item.value}}">
-        <radio value="{{item.value}}" checked="{{item.value === difficulty}}"/>{{item.name}}
-      </label>
-    </radio-group>
+  <view class="tabbar">
+    <view class="tab" bindtap="goHome">
+      <text class="tab-icon">⌂</text>
+      <text class="tab-text">首页</text>
+    </view>
+    <view class="tab active" bindtap="goStudyCenter">
+      <text class="tab-icon">▣</text>
+      <text class="tab-text">学习中心</text>
+    </view>
+    <view class="tab" bindtap="goProfile">
+      <text class="tab-icon">◉</text>
+      <text class="tab-text">个人中心</text>
+    </view>
   </view>
-
-  <view class="form-group">
-    <text class="form-label">题目数量</text>
-    <radio-group class="radio-group" bindchange="onCountChange">
-      <label class="radio" wx:for="{{counts}}" wx:key="{{item.value}}">
-        <radio value="{{item.value}}" checked="{{item.checked}}"/>{{item.name}}
-      </label>
-    </radio-group>
-  </view>
-
-  <button class="generate-btn" type="primary" bindtap="generateQuestions" loading="{{isLoading}}">开始生成题目</button>
 </view>

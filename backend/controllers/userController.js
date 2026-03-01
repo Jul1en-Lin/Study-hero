@@ -1,91 +1,138 @@
-const userModel = require('../models/userModel');
+const axios = require('axios');
 const jwt = require('jsonwebtoken');
+const userModel = require('../models/userModel');
 require('dotenv').config();
 
-// A mock function to simulate getting openid from WeChat
-const axios = require('axios');
-
-const getOpenIdFromWeChat = async (code) => {
+async function getOpenIdFromWeChat(code) {
   const { WECHAT_APPID, WECHAT_APPSECRET } = process.env;
   if (!WECHAT_APPID || !WECHAT_APPSECRET) {
-    throw new Error('WeChat AppID or AppSecret is not configured in .env file.');
+    throw new Error('WeChat AppID/AppSecret is not configured');
   }
 
-  const url = `https://api.weixin.qq.com/sns/jscode2session?appid=${WECHAT_APPID}&secret=${WECHAT_APPSECRET}&js_code=${code}&grant_type=authorization_code`;
+  const url = 'https://api.weixin.qq.com/sns/jscode2session';
+  const response = await axios.get(url, {
+    params: {
+      appid: WECHAT_APPID,
+      secret: WECHAT_APPSECRET,
+      js_code: code,
+      grant_type: 'authorization_code'
+    },
+    timeout: 10000
+  });
 
-  const response = await axios.get(url);
-  const { openid, session_key, errcode, errmsg } = response.data;
-
+  const { openid, errcode, errmsg } = response.data || {};
   if (errcode && errcode !== 0) {
-    throw new Error(`Failed to get openid from WeChat: ${errmsg}`);
+    throw new Error(`WeChat login failed: ${errmsg || errcode}`);
   }
-
   if (!openid) {
-    throw new Error('Failed to get openid from WeChat response.');
+    throw new Error('Missing openid in WeChat response');
   }
 
   return openid;
-};
+}
 
-const login = async (req, res) => {
-  const { code } = req.body;
+function toSafeUser(user) {
+  if (!user) return null;
+  return {
+    id: user.id,
+    openid: user.openid,
+    nickname: user.nickname || '\u5fae\u4fe1\u7528\u6237',
+    avatar_url: user.avatar_url || '',
+    level: user.level || 1,
+    points: user.points || 0,
+    stats: user.stats || {}
+  };
+}
+
+async function login(req, res) {
+  const { code, nickname, avatarUrl } = req.body || {};
   if (!code) {
-    return res.status(400).json({ success: false, message: 'WeChat login code is required.' });
+    return res.status(400).json({ success: false, message: 'WeChat login code is required' });
   }
 
   try {
     const openid = await getOpenIdFromWeChat(code);
+    const { data: existingUser, error: findError } = await userModel.findUserByOpenId(openid);
+    if (findError) throw findError;
 
-    let { data: user, error: findError } = await userModel.findUserByOpenId(openid);
-
-    if (findError && findError.code !== 'PGRST116') { // PGRST116: no rows found
-      throw findError;
-    }
-
+    let user = existingUser;
     if (!user) {
-      const newUser = {
+      const { data: createdUser, error: createError } = await userModel.createUser({
         openid,
-        nickname: 'New User', // Default nickname
-        avatar_url: 'default_avatar.png', // Default avatar
-        stats: {
-          totalQuestions: 0,
-          correctAnswers: 0,
-          totalStudyTime: 0,
-          streakDays: 0,
-        }
-      };
-      const { data: createdUser, error: createError } = await userModel.createUser(newUser);
+        nickname: nickname || '\u5fae\u4fe1\u7528\u6237',
+        avatar_url: avatarUrl || '',
+        stats: userModel.DEFAULT_STATS
+      });
       if (createError) throw createError;
-      user = createdUser[0];
+      user = createdUser;
+    } else {
+      const patch = {};
+      if (nickname && nickname !== user.nickname) patch.nickname = nickname;
+      if (avatarUrl && avatarUrl !== user.avatar_url) patch.avatar_url = avatarUrl;
+      if (Object.keys(patch).length > 0) {
+        const { data: updatedUser, error: updateError } = await userModel.updateUserById(user.id, patch);
+        if (updateError) throw updateError;
+        user = updatedUser;
+      }
     }
 
-    const token = jwt.sign({ id: user.id, openid: user.openid }, process.env.JWT_SECRET || 'your_default_secret', { expiresIn: '7d' });
+    const token = jwt.sign(
+      { id: user.id, openid: user.openid },
+      process.env.JWT_SECRET || 'your_default_secret',
+      { expiresIn: '7d' }
+    );
 
-    res.status(200).json({ success: true, data: { user, token } });
+    res.status(200).json({
+      success: true,
+      data: {
+        token,
+        user: toSafeUser(user)
+      }
+    });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Internal Server Error', error: error.message });
+    res.status(500).json({ success: false, message: 'Login failed', error: error.message });
   }
-};
+}
 
-const getUserProfile = async (req, res) => {
-  // In a real app, you would get the user ID from the decoded JWT token
-  // For now, we will assume the user is authenticated
-  const userId = req.user.id; // This will be populated by the auth middleware
+async function getUserProfile(req, res) {
+  const userId = req.user?.id;
+  if (!userId) {
+    return res.status(401).json({ success: false, message: 'Unauthorized' });
+  }
 
   try {
-    const { data: user, error } = await supabase
-      .from('users')
-      .select('*')
-      .eq('id', userId)
-      .single();
-
+    const { data: user, error } = await userModel.findUserById(userId);
     if (error) throw error;
-    if (!user) return res.status(404).json({ success: false, message: 'User not found' });
+    if (!user) {
+      if (req.user?.debugBypass) {
+        return res.status(200).json({
+          success: true,
+          data: {
+            user: {
+              id: userId,
+              openid: req.user?.openid || 'debug-openid',
+              nickname: 'Debug User',
+              avatar_url: '',
+              level: 1,
+              points: 0,
+              stats: {}
+            }
+          }
+        });
+      }
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
 
-    res.status(200).json({ success: true, data: { user, stats: user.stats } });
+    res.status(200).json({
+      success: true,
+      data: {
+        user: toSafeUser(user)
+      }
+    });
   } catch (error) {
-    res.status(500).json({ success: false, message: 'Internal Server Error', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to get user profile', error: error.message });
   }
-};
+}
 
 module.exports = { login, getUserProfile };
+

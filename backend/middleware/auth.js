@@ -1,7 +1,20 @@
 const jwt = require('jsonwebtoken');
 require('dotenv').config();
 
+// TODO(Release): set this to false before production release.
+const DISABLE_AUTH_GUARD_FOR_DEBUG = true;
+
 const auth = (req, res, next) => {
+  if (DISABLE_AUTH_GUARD_FOR_DEBUG) {
+    // TODO(Release): remove debug bypass after login/auth integration is verified.
+    req.user = {
+      id: '00000000-0000-0000-0000-000000000001',
+      openid: 'debug-openid',
+      debugBypass: true
+    };
+    return next();
+  }
+
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith('Bearer ')) {

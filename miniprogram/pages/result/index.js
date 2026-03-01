@@ -8,6 +8,10 @@ Page({
   },
 
   onLoad: function (options) {
+    if (!app.requireLogin()) {
+      return;
+    }
+
     const result = app.globalData.quizResult;
     const questions = app.globalData.currentQuiz;
 

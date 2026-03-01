@@ -1,96 +1,96 @@
 /* pages/quiz/index.wxss */
 .container {
   padding: 40rpx;
-  background-color: #f7f8fa;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 .progress-bar {
   text-align: center;
-  font-size: 28rpx;
-  color: #888;
+  font-size: 32rpx; /* Larger font size */
+  color: var(--text-color);
   margin-bottom: 30rpx;
+  font-weight: bold;
 }
 
 .question-card {
-  background-color: #fff;
-  border-radius: 20rpx;
-  padding: 40rpx;
+  background-color: var(--light-text-color);
+  border-radius: var(--border-radius);
+  padding: 60rpx 40rpx; /* More padding */
   margin-bottom: 40rpx;
-  min-height: 200rpx;
+  min-height: 250rpx; /* Taller card */
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: var(--box-shadow);
 }
 
 .question-text {
-  font-size: 36rpx;
-  color: #333;
+  font-size: 40rpx; /* Larger font size */
+  color: var(--text-color);
   line-height: 1.6;
   font-weight: bold;
+  text-align: center;
 }
 
 .options-container {
   display: flex;
   flex-direction: column;
+  gap: 20rpx; /* Add gap between options */
 }
 
 .option-btn {
-  background-color: #fff;
-  border: 1px solid #eee;
-  border-radius: 10rpx;
-  margin-bottom: 20rpx;
+  background-color: var(--light-text-color);
+  border-radius: var(--border-radius);
   text-align: left;
-  font-size: 32rpx;
-  padding: 25rpx;
+  font-size: 36rpx; /* Larger font size */
+  padding: 30rpx;
   line-height: 1.5;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
+  box-shadow: var(--box-shadow);
+  border: 2px solid transparent;
 }
 
 .option-btn.selected {
-  border-color: #007aff;
-  color: #007aff;
-  background-color: #e6f2ff;
+  border-color: var(--primary-color);
+  transform: scale(1.05);
 }
 
 .option-btn.correct {
-  border-color: #4caf50;
-  color: #4caf50;
-  background-color: #e8f5e9;
+  background-color: #90ee90; /* Light green */
+  color: var(--light-text-color);
+  border-color: #3cb371; /* Medium sea green */
 }
 
 .option-btn.incorrect {
-  border-color: #f44336;
-  color: #f44336;
-  background-color: #ffebee;
+  background-color: #ffb6c1; /* Light pink */
+  color: var(--light-text-color);
+  border-color: #ff69b4; /* Hot pink */
 }
 
 .actions {
-  margin-top: 40rpx;
-}
-
-.next-btn {
-  background-color: #007aff;
-  color: white;
+  margin-top: auto; /* Push actions to the bottom */
+  padding-top: 40rpx;
 }
 
 .explanation-card {
   margin-top: 40rpx;
   padding: 30rpx;
-  background-color: #fff;
-  border-radius: 10rpx;
-  border: 1px solid #eee;
+  background-color: var(--light-text-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
 }
 
 .explanation-title {
-  font-size: 30rpx;
+  font-size: 32rpx; /* Larger font size */
   font-weight: bold;
-  color: #333;
+  color: var(--primary-color);
   margin-bottom: 15rpx;
 }
 
 .explanation-text {
-  font-size: 28rpx;
-  color: #666;
+  font-size: 30rpx; /* Larger font size */
+  color: var(--text-color);
   line-height: 1.7;
 }

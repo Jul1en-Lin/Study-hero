@@ -1,15 +1,17 @@
 {
   "pages": [
+    "pages/login/index",
     "pages/index/index",
     "pages/topic-setting/index",
+    "pages/profile/index",
     "pages/quiz/index",
     "pages/result/index"
   ],
   "window": {
     "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#fff",
-    "navigationBarTitleText": "学习英雄",
-    "navigationBarTextStyle": "black"
+    "navigationBarBackgroundColor": "#F6A100",
+    "navigationBarTitleText": "\u5b66\u4e60\u82f1\u96c4",
+    "navigationBarTextStyle": "white"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"
