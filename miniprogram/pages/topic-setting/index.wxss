@@ -30,9 +30,7 @@
 
 .form-group {
   margin-top: 20rpx;
-  background: #fff;
   padding: 28rpx;
-  border-radius: 14rpx;
 }
 
 .form-label {
