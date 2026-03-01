@@ -1,5 +1,4 @@
-module.exports = { findOrCreateUser };
-
+const supabase = require('../services/supabase');
 const findOrCreateUser = async (userId) => {
   try {
     // 检查是否是UUID格式（36字符，包含4个连字符）
@@ -71,3 +70,5 @@ const findOrCreateUser = async (userId) => {
     return { data: null, error: error };
   }
 };
+
+module.exports = { findOrCreateUser };
