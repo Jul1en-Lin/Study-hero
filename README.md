@@ -1,23 +1,54 @@
-# study-hero
+# 学习英雄 (study-hero)
 
 #### 介绍
-微信小程序项目——知识问答卡片
+“学习英雄”是一款基于AI问答的引导式学习微信小程序。它通过游戏化的闯关答题形式，帮助用户更轻松、更愉快地掌握知识。用户可以设定自己感兴趣的主题，AI会智能生成一系列问答卡片。
 
 #### 软件架构
-软件架构说明
+本项目采用前后端分离的架构：
+- **前端：** 基于微信小程序原生框架开发，负责用户交互和界面展示。
+- **后端：** 使用Node.js和Express框架搭建，提供API服务。
+- **数据库：** 使用Supabase作为数据存储和管理。
+- **AI服务：** 集成KimiService，用于动态生成问答内容。
 
+#### 主要功能
+- **个性化学习主题：** 用户可自定义学习的主题、难度和题目数量。
+- **AI智能出题：** 根据用户设定，AI实时生成相关的问答题目。
+- **学习进度追踪：** 记录用户的答题正确率、学习时长、知识点掌握度等。
+- **用户系统：** 包括用户登录、个人信息展示等。
 
-#### 安装教程
+#### 项目结构
+```
+.
+├── backend/         # 后端代码
+│   ├── controllers/   # 控制器
+│   ├── models/        # 数据模型
+│   ├── routes/        # 路由
+│   ├── services/      # 服务层 (包含KimiService)
+│   ├── .env           # 环境变量配置
+│   ├── index.js       # Express应用入口
+│   └── package.json   # 依赖管理
+├── miniprogram/     # 微信小程序前端代码
+│   ├── pages/         # 小程序页面
+│   ├── app.js         # 小程序逻辑
+│   ├── app.json       # 小程序公共配置
+│   └── app.wxss       # 小程序公共样式
+├── README.md        # 项目说明
+└── project.config.json # 小程序项目配置
+```
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+#### 安装与使用
 
-#### 使用说明
+**后端**
+1. 进入 `backend` 目录：`cd backend`
+2. 安装依赖：`npm install`
+3. 配置环境变量：创建 `.env` 文件，并参考 `.env.example` (如果存在) 配置Supabase及其他服务。
+4. 启动服务：`npm start`
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+**小程序端**
+1. 打开微信开发者工具。
+2. 选择“导入项目”，项目目录选择当前仓库的根目录。
+3. AppID请在`project.config.json`中填写自己的小程序AppID。
+4. 等待依赖下载和编译完成，即可在模拟器上查看效果。
 
 #### 参与贡献
 
@@ -25,13 +56,3 @@
 2.  新建 Feat_xxx 分支
 3.  提交代码
 4.  新建 Pull Request
-
-
-#### 特技
-
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
