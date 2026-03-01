@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="card">
+    <text class="title">Study Hero</text>
+    <text class="subtitle">WeChat login is required</text>
+
+    <view class="tips">
+      <text>- Save your learning records</text>
+      <text>- View history in profile center</text>
+      <text>- Sync nickname and avatar</text>
+    </view>
+
+    <button class="login-btn" bindtap="onLoginTap" loading="{{loading}}">Login with WeChat</button>
+  </view>
+</view>

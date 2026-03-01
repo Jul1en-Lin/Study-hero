@@ -1,0 +1,34 @@
+<view class="container">
+  <view class="progress-bar">
+    <text>{{currentQuestionIndex + 1}} / {{questions.length}}</text>
+  </view>
+
+  <view class="question-card">
+    <view class="question-text">
+      {{currentQuestion.question}}
+    </view>
+  </view>
+
+  <view class="options-container">
+    <block wx:for="{{currentQuestion.options}}" wx:key="index">
+      <button 
+        class="option-btn {{item.selected ? 'selected' : ''}} {{item.isCorrect ? 'correct' : ''}} {{item.isIncorrect ? 'incorrect' : ''}}" 
+        bindtap="selectOption" 
+        data-index="{{index}}"
+        disabled="{{isAnswered}}">
+        {{item.text}}
+      </button>
+    </block>
+  </view>
+
+  <view class="actions">
+    <button class="next-btn" bindtap="nextQuestion" wx:if="{{isAnswered}}">
+      {{currentQuestionIndex === questions.length - 1 ? '完成' : '下一题'}}
+    </button>
+  </view>
+  
+  <view class="explanation-card" wx:if="{{isAnswered}}">
+      <view class="explanation-title">答案解析</view>
+      <view class="explanation-text">{{currentQuestion.explanation}}</view>
+  </view>
+</view>

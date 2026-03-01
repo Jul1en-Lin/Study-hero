@@ -1,0 +1,63 @@
+<view class="page">
+  <view class="header">
+    <view class="avatar-wrap">
+      <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar-fallback">人</view>
+    </view>
+    <view class="profile-main">
+      <text class="name">{{userName}}</text>
+      <text class="desc">持续学习，稳步进阶</text>
+    </view>
+  </view>
+
+  <view class="stats-grid">
+    <view class="stat-card">
+      <text class="stat-value">{{stats.total}}</text>
+      <text class="stat-label">学习次数</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.avgScore}}</text>
+      <text class="stat-label">平均分</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-value">{{stats.bestScore}}</text>
+      <text class="stat-label">最高分</text>
+    </view>
+  </view>
+
+  <view class="record-section">
+    <text class="section-title">学习记录</text>
+
+    <view wx:if="{{loading}}" class="empty-tip">加载中...</view>
+
+    <block wx:elif="{{records.length}}">
+      <view class="record-item" wx:for="{{records}}" wx:key="id">
+        <view class="record-main">
+          <text class="record-topic">主题ID: {{item.topicId}}</text>
+          <text class="record-time">{{item.startTimeText}}</text>
+        </view>
+        <view class="record-score">
+          <text class="score">{{item.score}}分</text>
+          <text class="ratio">{{item.correctCount}}/{{item.totalQuestions}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view wx:else class="empty-tip">暂无学习记录，快去开始第一课吧</view>
+  </view>
+
+  <view class="tabbar">
+    <view class="tab" bindtap="goHome">
+      <text class="tab-icon">⌂</text>
+      <text class="tab-text">首页</text>
+    </view>
+    <view class="tab" bindtap="goStudyCenter">
+      <text class="tab-icon">▣</text>
+      <text class="tab-text">学习中心</text>
+    </view>
+    <view class="tab active" bindtap="goProfile">
+      <text class="tab-icon">◉</text>
+      <text class="tab-text">个人中心</text>
+    </view>
+  </view>
+</view>

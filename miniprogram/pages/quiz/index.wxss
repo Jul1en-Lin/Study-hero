@@ -1,0 +1,96 @@
+/* pages/quiz/index.wxss */
+.container {
+  padding: 40rpx;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.progress-bar {
+  text-align: center;
+  font-size: 32rpx; /* Larger font size */
+  color: var(--text-color);
+  margin-bottom: 30rpx;
+  font-weight: bold;
+}
+
+.question-card {
+  background-color: var(--light-text-color);
+  border-radius: var(--border-radius);
+  padding: 60rpx 40rpx; /* More padding */
+  margin-bottom: 40rpx;
+  min-height: 250rpx; /* Taller card */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--box-shadow);
+}
+
+.question-text {
+  font-size: 40rpx; /* Larger font size */
+  color: var(--text-color);
+  line-height: 1.6;
+  font-weight: bold;
+  text-align: center;
+}
+
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx; /* Add gap between options */
+}
+
+.option-btn {
+  background-color: var(--light-text-color);
+  border-radius: var(--border-radius);
+  text-align: left;
+  font-size: 36rpx; /* Larger font size */
+  padding: 30rpx;
+  line-height: 1.5;
+  transition: all 0.3s ease;
+  box-shadow: var(--box-shadow);
+  border: 2px solid transparent;
+}
+
+.option-btn.selected {
+  border-color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+.option-btn.correct {
+  background-color: #90ee90; /* Light green */
+  color: var(--light-text-color);
+  border-color: #3cb371; /* Medium sea green */
+}
+
+.option-btn.incorrect {
+  background-color: #ffb6c1; /* Light pink */
+  color: var(--light-text-color);
+  border-color: #ff69b4; /* Hot pink */
+}
+
+.actions {
+  margin-top: auto; /* Push actions to the bottom */
+  padding-top: 40rpx;
+}
+
+.explanation-card {
+  margin-top: 40rpx;
+  padding: 30rpx;
+  background-color: var(--light-text-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+.explanation-title {
+  font-size: 32rpx; /* Larger font size */
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 15rpx;
+}
+
+.explanation-text {
+  font-size: 30rpx; /* Larger font size */
+  color: var(--text-color);
+  line-height: 1.7;
+}
