@@ -1,0 +1,10 @@
+node_modules/
+**/node_modules/
+/.env
+/backend/.env
+/.DS_Store
+dist/
+coverage/
+npm-debug.log*
+yarn-error.log*
+.trae/
